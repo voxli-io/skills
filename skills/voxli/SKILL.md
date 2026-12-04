@@ -38,7 +38,7 @@ The user authenticates via browser on first use.
 
 ## Workflow
 
-1. **Discover**: list existing scenarios, agents, and the tests inside a scenario before creating anything new. If a scenario exposes `configuration.test_fields`, those are custom fields you can set on its tests.
+1. **Discover**: list existing scenarios, agents, and the tests inside a scenario before creating anything new.
 2. **Create or update tests**: new tests are created without assertions; for existing ones, read current state before updating.
 3. **Add assertions**: every test needs at least one blocker covering the core requirement.
 4. **Run**: call `run_tests` with an agent and one or more scenarios. You can run a subset of tests, add personalities, or use repetitions (1-10) to detect flaky behavior. For local setup, read `references/local-testing-setup.md` and target the registered LOCAL agent. For GitHub setup, read `references/github-testing-setup.md` and target the configured GITHUB agent. Pass a `note` saying why you're running it; when iterating, say what changed since the last run (for example "Shortened the refund policy prompt"). `list_runs` and `get_run_group` return it, so later you can tell which run tested which change.
