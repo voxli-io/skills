@@ -22,7 +22,7 @@ Before writing anything, ask. A few questions to lean on (pick the ones that fit
 - **What's it most likely to get wrong?** That's a candidate for the next test.
 - **Are there hard "must not" rules?** Safety, scope, data privacy.
 - **Does it call tools, APIs, or hand off to other systems?** If yes, those are candidates for tool-call assertions.
-- **Where will tests run?** Voxli-managed agent (e.g. EBBOT/WEBHOOK/DEMO), local agent, or staged via the MCP server only.
+- **Where will tests run?** Voxli-managed agent (e.g. WEBHOOK/DEMO), local agent, or staged via the MCP server only.
 - **Is there an existing test or instruction format you'd like the test to look like?** Match the user's house style.
 
 If the user gives a vague brief ("just test my agent"), narrow it together. Pick one concrete scenario and start there. Avoid generating a sweeping coverage plan upfront — that's premature.

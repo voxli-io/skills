@@ -39,12 +39,13 @@ The user authenticates via browser on first use.
 
 ## Workflow
 
-1. **Discover**: list existing scenarios, agents, and the tests inside a scenario before creating anything new.
-2. **Create or update tests** in the scenario's format. Read the current state before updating. For Nodes, include checks in the graph.
-3. **Check coverage**. Every test needs at least one blocker covering the core requirement.
-4. **Run**: call `run_tests` with an agent and one or more scenarios. You can run a subset of tests, add personalities, or use repetitions (1-10) to detect flaky behavior. For local setup, read `references/local-testing-setup.md` and target the registered LOCAL agent. For GitHub setup, read `references/github-testing-setup.md` and target the configured GITHUB agent. Pass a `note` saying why you're running it; when iterating, say what changed since the last run (for example "Shortened the refund policy prompt"). `list_runs` and `get_run_group` return it, so later you can tell which run tested which change.
-5. **Check results**: while it runs, call `get_run_group` with `status_only: true` every 15 to 30 seconds until `done` is true (it returns only `done` and `pending_results`, so it is cheap). Then call `get_run_group` once for the overview.
-6. **Iterate**: fix the agent or the test based on failures.
+1. **Pick the workspace**: call `set_workspace` before anything else, and pass the `session` it returns on every call, including from subagents. If `list_workspaces` shows more than one, ask the user which to use.
+2. **Discover**: list existing scenarios, agents, and the tests inside a scenario before creating anything new.
+3. **Create or update tests** in the scenario's format. Read the current state before updating. For Nodes, include checks in the graph.
+4. **Check coverage**. Every test needs at least one blocker covering the core requirement.
+5. **Run**: call `run_tests` with an agent and one or more scenarios. You can run a subset of tests, add personalities, or use repetitions (1-10) to detect flaky behavior. For local setup, read `references/local-testing-setup.md` and target the registered LOCAL agent. For GitHub setup, read `references/github-testing-setup.md` and target the configured GITHUB agent. Pass a `note` saying why you're running it; when iterating, say what changed since the last run (for example "Shortened the refund policy prompt"). `list_runs` and `get_run_group` return it, so later you can tell which run tested which change.
+6. **Check results**: while it runs, call `get_run_group` with `status_only: true` every 15 to 30 seconds until `done` is true (it returns only `done` and `pending_results`, so it is cheap). Then call `get_run_group` once for the overview.
+7. **Iterate**: fix the agent or the test based on failures.
 
 ## Hard rules
 
